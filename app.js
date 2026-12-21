@@ -48,7 +48,15 @@ async function loadPublicData(){
   client.from("site_settings").select("setting_value").eq("setting_key","public_site_content").maybeSingle()
  ]);
  const errors=[m,p,a,r,pub,g].filter(x=>x.error);
- const siteContent=(!settings.error && settings.data?.setting_value && typeof settings.data.setting_value==="object")?settings.data.setting_value:{};
+ const rawSiteContent=(!settings.error && settings.data?.setting_value && typeof settings.data.setting_value==="object")?settings.data.setting_value:{};
+ // Samakan nama field dari dashboard dengan nama yang digunakan halaman publik.
+ const siteContent={
+  ...rawSiteContent,
+  profile_name:rawSiteContent.profile_name||rawSiteContent.nama_profil||"",
+  profile_photo_url:rawSiteContent.profile_photo_url||rawSiteContent.foto_profil||"",
+  hero_photo_url:rawSiteContent.hero_photo_url||rawSiteContent.foto_beranda||"",
+  site_tagline:rawSiteContent.site_tagline||rawSiteContent.judul_beranda||""
+ };
  if(errors.length){console.warn("Sebagian data Mahistik belum dapat dibaca; menampilkan data cadangan untuk bagian tersebut.",errors);return {...local,siteContent};}
  const val=(x)=>x||"";
  return {...local,siteContent,
@@ -61,10 +69,6 @@ async function loadPublicData(){
   gallery:(g.data||[]).map(x=>({caption:x.title,description:x.description,image_url:x.image_url}))
  };
 }
-loadPublicData().then(render).catch(err=>{const navMap={nav_profile:"Profil",nav_madrasah:"Madrasah Dampingan",nav_program:"Program",nav_agenda:"Agenda",nav_reports:"Laporan Kerja",nav_scholarly:"Karya Ilmiah",nav_publications:"Publikasi",nav_gallery:"Galeri",nav_contact:"Kontak"};
-Object.entries(navMap).forEach(([k,v])=>{const a=document.querySelector(`#nav a[href="#${({nav_profile:"profil",nav_madrasah:"madrasah",nav_program:"program",nav_agenda:"agenda",nav_reports:"laporan",nav_scholarly:"karya-ilmiah",nav_publications:"publikasi",nav_gallery:"galeri",nav_contact:"kontak"})[k]}"]`);if(a)a.textContent=c[k]||v;});
-const headings={heading_profile:"profil",heading_madrasah:"madrasah",heading_program:"program",heading_agenda:"agenda",heading_reports:"laporan",heading_scholarly:"karya-ilmiah",heading_publications:"publikasi",heading_gallery:"galeri"};
-Object.entries(headings).forEach(([k,id])=>{const h=document.querySelector(`#${id} h2`);if(h&&c[k])h.textContent=c[k];});
-$("#schoolGrid").innerHTML=empty("Tidak dapat memuat data website. "+err.message);});
+loadPublicData().then(render).catch(err=>{console.error("Gagal memuat data Mahistik:",err);const grid=$("#schoolGrid");if(grid)grid.innerHTML=empty("Tidak dapat memuat data website. "+err.message);});
 $("#schoolSearch").addEventListener("input",()=>{const q=$("#schoolSearch").value.toLowerCase();document.querySelectorAll("#schoolGrid .school-card").forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q)})});
 $("#reportSearch").addEventListener("input",renderReports);$("#schoolFilter").addEventListener("change",renderReports);$("#menuToggle").addEventListener("click",()=>$("#nav").classList.toggle("open"));
