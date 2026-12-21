@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fields=[
- ["school_status","Status madrasah"],["nsm","NSM"],["npsn","NPSN"],["npwp","NPWP"],["established_year","Tahun berdiri"],["accreditation","Akreditasi"],["accreditation_date","Tanggal penetapan akreditasi"],
- ["organizer_name","Yayasan / penyelenggara"],["ownership_status","Status kepemilikan"],["land_ownership_document","Dokumen kepemilikan tanah"],["founder_name","Nama pendiri"],["foundation_address","Alamat yayasan / pesantren"],["pesantren_character","Karakteristik pesantren"],
+ ["school_status","Status madrasah"],["madrasah_deed","Akta pendirian madrasah"],["nsm","NSM"],["npsn","NPSN"],["npwp","NPWP"],["established_year","Tahun berdiri"],["accreditation","Akreditasi"],["accreditation_date","Tanggal penetapan akreditasi"],
+ ["organizer_name","Yayasan / penyelenggara"],["ownership_status","Status kepemilikan madrasah"],["foundation_deed","Akta pendirian yayasan"],["land_ownership_status","Status kepemilikan tanah"],["land_ownership_document","Dokumen kepemilikan tanah"],["founder_name","Nama pendiri"],["foundation_address","Alamat yayasan / pesantren"],["pesantren_character","Karakteristik pesantren"],
  ["address","Alamat"],["village","Desa / kelurahan"],["district","Kecamatan"],["regency","Kabupaten / kota"],["province","Provinsi"],["postal_code","Kode pos"],["phone","Telepon / WhatsApp"],["email","Email"],["geographic_location","Letak geografis"],["coordinates","Titik koordinat"],
  ["head_name","Kepala madrasah"],["head_phone","Nomor HP kepala madrasah"],["head_sk_number","Nomor SK kepala madrasah"],["head_service_period","Masa kerja kepala madrasah"],
  ["land_area","Luas tanah"],["building_area","Luas bangunan"],["pesantren_area","Luas area pesantren"],["demographic_data","Kondisi lingkungan"],["facilities_description","Sarana dan prasarana"]
