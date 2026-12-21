@@ -32,17 +32,19 @@ function renderTabs(){
 const madrasahSections=[
  {title:"A. Identitas Madrasah",fields:[
   ["name","Nama madrasah","text",true],["level","Jenjang pendidikan","text"],["school_status","Status madrasah (negeri/swasta)","text"],["nsm","NSM","text"],["npsn","NPSN","text"],["npwp","NPWP madrasah","text"],["established_year","Tahun berdiri / mulai beroperasi","text"],["accreditation","Status / peringkat akreditasi","text"],["accreditation_date","Tanggal penetapan akreditasi","date"],["madrasah_deed","Akta pendirian madrasah","text"]]},
- {title:"B. Penyelenggara dan Kepemilikan",fields:[
-  ["organizer_name","Nama yayasan / penyelenggara","text"],["ownership_status","Status kepemilikan madrasah","text"],["land_ownership_document","Surat / nomor dokumen kepemilikan tanah","textarea"],["foundation_deed","Akta pendirian yayasan","text"],["land_ownership_status","Status kepemilikan tanah","text"],["founder_name","Nama pendiri (jika ada)","text"],["foundation_address","Alamat yayasan / pesantren","textarea"],["pesantren_character","Karakteristik pesantren / organisasi","text"]]},
- {title:"C. Alamat dan Kontak",fields:[
+ {title:"B. Identitas Penyelenggara",fields:[
+  ["organizer_name","Nama yayasan / lembaga penyelenggara","text"],["foundation_deed","Nomor akta pendirian yayasan","text"],["founder_name","Nama pendiri (jika ada)","text"],["foundation_address","Alamat yayasan / pesantren","textarea"],["pesantren_character","Karakteristik pesantren / organisasi","text"]]},
+ {title:"C. Status Kepemilikan",fields:[
+  ["ownership_status","Status kepemilikan madrasah","text"],["land_ownership_status","Status kepemilikan tanah","text"],["land_ownership_document","Surat / nomor dokumen kepemilikan tanah","textarea"]]},
+ {title:"D. Alamat dan Kontak",fields:[
   ["address","Alamat lengkap madrasah","textarea"],["village","Desa / kelurahan","text"],["district","Kecamatan","text"],["regency","Kabupaten / kota","text"],["province","Provinsi","text"],["postal_code","Kode pos","text"],["phone","Telepon / WhatsApp publik","text"],["email","Email publik","email"],["geographic_location","Letak geografis dan batas wilayah","textarea"],["coordinates","Titik koordinat (latitude, longitude)","text"]]},
- {title:"D. Kepala Madrasah",fields:[
+ {title:"E. Kepala Madrasah",fields:[
   ["head_name","Nama kepala madrasah","text"],["head_phone","Nomor HP kepala madrasah","text"],["head_sk_number","Nomor SK pengangkatan kepala madrasah","text"],["head_service_period","Masa kerja kepala madrasah","text"]]},
- {title:"E. Kondisi Fisik dan Lingkungan",fields:[
+ {title:"F. Kondisi Fisik dan Lingkungan",fields:[
   ["land_area","Luas tanah","text"],["building_area","Luas bangunan","text"],["pesantren_area","Luas area pesantren (jika ada)","text"],["demographic_data","Data demografis / kondisi lingkungan sekitar","textarea"],["facilities_description","Sarana dan prasarana","textarea"]]},
- {title:"F. Profil dan Arah Pengembangan",fields:[
+ {title:"G. Profil dan Arah Pengembangan",fields:[
   ["profile","Sejarah dan gambaran umum madrasah","textarea"],["vision","Visi","textarea"],["mission","Misi","textarea"],["goals","Tujuan madrasah","textarea"],["educator_data","Data pendidik dan tenaga kependidikan","textarea"],["student_data","Data peserta didik","textarea"]]},
- {title:"G. Foto dan Publikasi",fields:[
+ {title:"H. Foto dan Publikasi",fields:[
   ["logo_url","Foto / logo madrasah","image-upload"],["is_published","Tampilkan di website","checkbox"]]}
 ];
 function renderForm(){
