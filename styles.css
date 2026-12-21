@@ -70,9 +70,10 @@
 .program-card{display:flex;flex-direction:column;align-items:flex-start}
 .program-card .program-open{display:inline-block;margin-top:auto;padding-top:12px}
 .program-hero{background:radial-gradient(ellipse at 80% 20%,#28634a 0,transparent 38%),linear-gradient(115deg,#0f3929,#174b36 70%,#1b593e);color:white;padding:64px 0 72px}
-.program-hero .back-link{display:inline-block;color:#e7d6a9;text-decoration:none;font-size:12px;font-weight:700;margin-bottom:30px}
-.program-hero h1{font:clamp(34px,5vw,54px)/1.1 Georgia,serif;max-width:850px;margin:12px 0 15px}
-.program-hero p{max-width:760px;color:#e0e9e1;font-size:16px;white-space:pre-line}
+.program-hero .wrap{display:flex;flex-direction:column;align-items:flex-start}
+.program-hero .back-link{display:inline-block;color:#e7d6a9;text-decoration:none;font-size:12px;font-weight:700;margin:0 0 28px;line-height:1.5}
+.program-hero h1{font:clamp(34px,5vw,54px)/1.1 Georgia,serif;max-width:850px;margin:0 0 12px}
+.program-hero p{max-width:760px;color:#e0e9e1;font-size:16px;line-height:1.65;white-space:pre-line;margin:0}
 .program-content{min-height:360px}
 .program-activities{display:grid;gap:20px}
 .program-activity-card{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:0 8px 22px #1d3c2910}
