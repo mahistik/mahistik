@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleCaseLabel=s=>String(s??"").split(/(\s+)/).map(part=>{if(!part.trim())return part;const key=part.toUpperCase();if(["SK","HP","NSM","NPSN","NPWP","URL","WA","SMS","HTML","PDF","USB","IT"].includes(key))return key;return part.charAt(0).toLocaleUpperCase("id-ID")+part.slice(1).toLocaleLowerCase("id-ID");}).join("");
 const identityFields=[
  ["school_status","Status madrasah"],["madrasah_deed","Akta pendirian madrasah"],["nsm","NSM"],["npsn","NPSN"],["npwp","NPWP"],["established_year","Tahun berdiri"],["accreditation","Akreditasi"],["accreditation_date","Tanggal penetapan akreditasi"]
 ];
@@ -18,9 +19,9 @@ const headFields=[
 const physicalFields=[
  ["land_area","Luas tanah"],["building_area","Luas bangunan"],["pesantren_area","Luas area pesantren"]
 ];
-function section(title,html){return `<section class="school-profile-section"><h2>${title}</h2>${html}</section>`}
-function factsFor(d,list){return list.map(([k,label])=>d[k]?`<div class="profile-fact"><b>${label}</b><span>${esc(d[k])}</span></div>`:"").filter(Boolean).join("")}
-function prose(title,value){return value?`<div class="profile-subsection"><h3>${title}</h3><div class="profile-prose">${esc(value)}</div></div>`:""}
+function section(title,html){return `<section class="school-profile-section"><h2>${titleCaseLabel(title)}</h2>${html}</section>`}
+function factsFor(d,list){return list.map(([k,label])=>d[k]?`<div class="profile-fact"><b>${titleCaseLabel(label)}</b><span>${esc(d[k])}</span></div>`:"").filter(Boolean).join("")}
+function prose(title,value){return value?`<div class="profile-subsection"><h3>${titleCaseLabel(title)}</h3><div class="profile-prose">${esc(value)}</div></div>`:""}
 function render(s,gallery){
  const d={...(s.profile_details||{}),...s};
  const area=[d.village,d.district,d.regency,d.province].filter(Boolean).join(", ");

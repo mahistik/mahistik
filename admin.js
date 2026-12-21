@@ -13,6 +13,7 @@ const configs={
 };
 let current="madrasahs", rows={}, lookups={}, editing=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleCaseLabel=s=>String(s??"").split(/(\s+)/).map(part=>{if(!part.trim())return part;const key=part.toUpperCase();if(["SK","HP","NSM","NPSN","NPWP","URL","WA","SMS","HTML","PDF","USB","IT"].includes(key))return key;return part.charAt(0).toLocaleUpperCase("id-ID")+part.slice(1).toLocaleLowerCase("id-ID");}).join("");
 function msg(t){$("#status").textContent=t}
 function optionsFor(table){return lookups[table]||[]}
 function fieldHtml(c){
@@ -23,7 +24,7 @@ function fieldHtml(c){
  else if(type==="textarea")input=`<textarea name="${name}"></textarea>`;
  else if(type==="image-upload")input=`<input name="${name}" type="file" accept="image/*"><small class="admin-small">Foto akan dikompres menjadi WebP sebelum diunggah.</small><input name="${name}_url" type="url" placeholder="Atau tempel URL gambar yang sudah ada">`;
  else input=`<input name="${name}" type="${type}" ${type==="number"?'step="1"':''} ${required?"required":""}>`;
- return `<div class="admin-field"><label>${esc(label)}${required?" *":""}</label>${input}</div>`;
+ return `<div class="admin-field"><label>${esc(titleCaseLabel(label))}${required?" *":""}</label>${input}</div>`;
 }
 function renderTabs(){
  $("#tabs").innerHTML=Object.entries(configs).map(([k,c])=>`<button type="button" data-tab="${k}" class="${k===current?"active":""}">${esc(c.label)}</button>`).join("");
@@ -52,7 +53,7 @@ function renderForm(){
  if(current==="site_content"){renderSiteContentForm();return;}
  if(current==="madrasahs"){
   const details=editing?.profile_details&&typeof editing.profile_details==="object"?editing.profile_details:{};
-  $("#formFields").innerHTML=madrasahSections.map(section=>`<section class="admin-form-section"><h3>${esc(section.title)}</h3><div class="admin-form-grid">${section.fields.map(fieldHtml).join("")}</div></section>`).join("");
+  $("#formFields").innerHTML=madrasahSections.map(section=>`<section class="admin-form-section"><h3>${esc(titleCaseLabel(section.title))}</h3><div class="admin-form-grid">${section.fields.map(fieldHtml).join("")}</div></section>`).join("");
   const form=$("#dataForm");
   madrasahSections.flatMap(x=>x.fields).forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=(n in (editing||{}))?editing[n]:details[n];if(t==="checkbox")el.checked=v===undefined?true:!!v;else if(t==="image-upload"){form.elements[n+"_url"].value=v??"";}else el.value=v??"";});
   return;
