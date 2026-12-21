@@ -26,3 +26,29 @@
 .profile-details p{margin:7px 0}
 .profile-details a,.contact-links a{color:var(--green2);font-weight:650}
 .contact-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+
+
+/* Perbaikan ukuran foto profil pada header */
+#brandProfileLink {
+  min-height: 78px;
+  max-height: 78px;
+  align-self: center;
+  overflow: hidden;
+}
+#brandPhoto {
+  display: block;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px;
+  min-height: 42px;
+  max-width: 42px;
+  max-height: 42px;
+  flex: 0 0 42px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+#brandPhoto:not(.has-photo) {
+  display: none !important;
+}
