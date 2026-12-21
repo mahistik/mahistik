@@ -24,7 +24,7 @@ function render(s,gallery){const d={...(s.profile_details||{}),...s};const area=
  ${section("Data Pendidik dan Peserta Didik",human||"<p class=\"profile-empty\">Data belum dilengkapi.</p>")}
  ${section("Kondisi Madrasah",environment||"<p class=\"profile-empty\">Informasi belum dilengkapi.</p>")}
  ${section("Galeri Madrasah",photos)}
- ${d.phone||d.email?`<section class="school-profile-section"><div class="profile-contact"><h2>Kontak Madrasah</h2>${d.phone?`<p><a href="${phone?`https://wa.me/${phone}`:"#"}" target="_blank" rel="noopener">WhatsApp ${esc(d.phone)}</a></p>`:""}${d.email?`<p><a href="mailto:${esc(d.email)}">${esc(d.email)}</a></p>`:""}</div></section>`:""}`;
+`;
 }
 (async()=>{const id=new URLSearchParams(location.search).get("id");if(!id){$("#schoolProfile").innerHTML='<div class="wrap profile-error">Profil madrasah tidak ditemukan. <a href="index.html#madrasah">Kembali ke direktori</a>.</div>';return}
  if(!window.supabase||!window.MAHISTIK_SUPABASE_URL){$("#schoolProfile").innerHTML='<div class="wrap profile-error">Koneksi data belum tersedia.</div>';return}
