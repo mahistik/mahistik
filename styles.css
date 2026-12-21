@@ -95,3 +95,11 @@
 .admin-field.admin-wide{grid-column:1/-1}
 .admin-field input[type=file]{padding:10px;background:#fbfcfa}
 @media(max-width:650px){.program-hero{padding:40px 0 48px}.program-hero .back-link{margin-bottom:22px}}
+
+/* Footer seragam untuk seluruh halaman Mahistik */
+footer{background:#0b2c20;color:#fff;padding:28px 0;border-top:1px solid #c9a45e55}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:42px}
+.foot b{display:block;color:#fff;font-family:Georgia,serif;font-size:15px;letter-spacing:2px}
+.foot p{font-size:11px;color:#b7c8bc;margin:4px 0}
+#footerText{ text-align:right; max-width:48%; }
+@media(max-width:650px){.foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px}#footerText{text-align:left;max-width:100%}}
