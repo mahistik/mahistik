@@ -5,7 +5,7 @@ const configs={
  site_content:{label:"Profil & Tampilan",table:"site_settings",cols:[],show:[]},
  madrasahs:{label:"Madrasah",table:"madrasahs",cols:[["name","Nama madrasah","text",true],["level","Jenjang","text"],["address","Alamat","text"],["district","Kecamatan","text"],["regency","Kabupaten","text"],["head_name","Kepala madrasah","text"],["phone","Telepon publik","text"],["email","Email publik","email"],["profile","Profil singkat","textarea"],["vision","Visi","textarea"],["mission","Misi","textarea"],["accreditation","Akreditasi","text"],["logo_url","Foto / logo madrasah","image-upload"],["is_published","Tampilkan di website","checkbox"]],show:["name","level","district","regency","is_published"]},
  programs:{label:"Program",table:"programs",cols:[["name","Nama program","text",true],["description","Deskripsi","textarea"],["sort_order","Urutan tampil","number"],["is_active","Program aktif","checkbox"]],show:["name","sort_order","is_active"]},
- activities:{label:"Kegiatan",table:"activities",cols:[["title","Nama kegiatan","text",true],["program_id","Kategori program","fk:programs"],["madrasah_id","Madrasah","fk:madrasahs"],["activity_date","Tanggal kegiatan","date"],["start_time","Waktu mulai","time"],["end_time","Waktu selesai","time"],["location","Lokasi","text"],["description","Uraian kegiatan","textarea"],["status","Status","select:Terjadwal|Terlaksana|Ditunda"],["is_published","Tampilkan di website","checkbox"]],show:["title","activity_date","status","is_published"]},
+ activities:{label:"Kegiatan",table:"activities",cols:[["title","Nama kegiatan","text",true],["program_id","Kategori program","fk:programs",true],["madrasah_id","Madrasah","fk:madrasahs"],["activity_date","Tanggal kegiatan","date"],["start_time","Waktu mulai","time"],["end_time","Waktu selesai","time"],["location","Lokasi","text"],["description","Uraian kegiatan","textarea"],["status","Status","select:Terjadwal|Terlaksana|Ditunda"],["is_published","Tampilkan di website","checkbox"]],show:["title","activity_date","status","is_published"]},
  reports:{label:"Laporan kerja",table:"reports",cols:[["title","Judul laporan","text",true],["activity_id","Kegiatan terkait","fk:activities"],["madrasah_id","Madrasah","fk:madrasahs"],["program_id","Kategori program","fk:programs"],["report_date","Tanggal laporan","date"],["summary","Ringkasan pekerjaan","textarea"],["findings","Hasil / temuan","textarea"],["follow_up","Tindak lanjut","textarea"],["document_url","Tautan dokumen publik","url"],["is_published","Tampilkan di website","checkbox"]],show:["title","report_date","is_published"]},
  publications:{label:"Publikasi & karya",table:"publications",cols:[["title","Judul","text",true],["author","Penulis","text"],["publication_type","Jenis publikasi","text"],["abstract","Abstrak / ringkasan","textarea"],["content","Isi (opsional)","textarea"],["file_url","Tautan publik","url"],["published_date","Tanggal publikasi","date"],["is_published","Tampilkan di website","checkbox"]],show:["title","publication_type","published_date","is_published"]},
  shared_files:{label:"Berbagi file",table:"shared_files",cols:[["title","Nama dokumen","text",true],["description","Deskripsi","textarea"],["category","Kategori","text"],["file_url","Tautan file publik","url",true],["file_name","Nama file","text"],["is_published","Tampilkan di website","checkbox"]],show:["title","category","is_published"]},
@@ -17,7 +17,7 @@ function msg(t){$("#status").textContent=t}
 function optionsFor(table){return lookups[table]||[]}
 function fieldHtml(c){
  const [name,label,type,required]=c;let input="";
- if(type.startsWith("fk:")){const t=type.slice(3);input=`<select name="${name}"><option value="">— Pilih —</option>${optionsFor(t).map(x=>`<option value="${x.id}">${esc(x.name||x.title)}</option>`).join("")}</select>`}
+ if(type.startsWith("fk:")){const t=type.slice(3);input=`<select name="${name}" ${required?"required":""}><option value="">— Pilih —</option>${optionsFor(t).map(x=>`<option value="${x.id}">${esc(x.name||x.title)}</option>`).join("")}</select>`}
  else if(type==="checkbox")input=`<label style="display:flex;gap:9px;align-items:center"><input style="width:auto" type="checkbox" name="${name}" value="true" checked> Ya</label>`;
  else if(type.startsWith("select:"))input=`<select name="${name}">${type.slice(7).split("|").map(x=>`<option>${esc(x)}</option>`).join("")}</select>`;
  else if(type==="textarea")input=`<textarea name="${name}"></textarea>`;
@@ -33,6 +33,9 @@ function renderForm(){
  const c=configs[current];$("#formTitle").textContent=(editing?"Ubah: ":"Tambah: ")+c.label;
  if(current==="site_content"){renderSiteContentForm();return;}
  $("#formFields").innerHTML=c.cols.map(fieldHtml).join("");
+ if(current==="activities"){
+  $("#formFields").insertAdjacentHTML("beforeend", `<div class="admin-field admin-wide"><label for="activityPhotos">Foto dokumentasi kegiatan (boleh pilih beberapa foto)</label><input id="activityPhotos" name="activityPhotos" type="file" accept="image/*" multiple><small class="admin-small">Foto akan dikompres menjadi WebP dan otomatis ditautkan ke kegiatan ini. Foto yang sudah tersimpan tidak akan dihapus saat mengubah data kegiatan.</small></div>`);
+ }
  if(editing){const form=$("#dataForm");c.cols.forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=editing[n];if(t==="checkbox")el.checked=!!v;else if(t==="image-upload"){form.elements[n+"_url"].value=v??"";}else el.value=v??"";});}
 }
 function renderList(){
@@ -79,11 +82,16 @@ async function compressAndUpload(file,folder){
  if(!file)return null;
  if(!file.type.startsWith("image/"))throw new Error("Pilih berkas gambar.");
  const img=await createImageBitmap(file);
- const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
- const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
- const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.78));
- if(!blob)throw new Error("Gagal mengompres gambar.");
+ let maxSide=1400,quality=0.78,blob=null;
+ while(maxSide>=640){
+  const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+  const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+  const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
+  if(blob&&blob.size<=500*1024)break;
+  if(quality>0.5)quality-=0.08;else{quality=0.68;maxSide-=160;}
+ }
+ if(!blob||blob.size>500*1024)throw new Error("Ukuran foto masih melebihi 500 KB. Coba foto lain dengan resolusi lebih kecil.");
  const path=`${folder}/${Date.now()}-${crypto.randomUUID()}.webp`;
  const {error}=await db.storage.from("mahistik-media").upload(path,blob,{contentType:"image/webp",upsert:false});
  if(error)throw error;
@@ -109,10 +117,29 @@ $("#dataForm").addEventListener("submit",async e=>{
   if(t==="number")v=v===""?0:Number(v);if(v!==""&&v!==null)obj[n]=v;
  }
  if(!editing&&current==="activities"&&!obj.status)obj.status="Terjadwal";
- const query=editing?db.from(c.table).update(obj).eq("id",editing.id):db.from(c.table).insert(obj);
- const {error}=await query;
- if(error){msg("Gagal menyimpan: "+error.message);return}
- msg("Data berhasil disimpan.");resetForm();await loadLookups();await loadCurrent();
+ if(current==="activities"){
+  const query=editing
+   ? await db.from(c.table).update(obj).eq("id",editing.id).select("id").single()
+   : await db.from(c.table).insert(obj).select("id").single();
+  if(query.error){msg("Gagal menyimpan kegiatan: "+query.error.message);return;}
+  const activityId=query.data.id;
+  const files=[...(e.target.elements.activityPhotos?.files||[])];
+  if(files.length){
+   const photoRows=[];
+   for(let i=0;i<files.length;i++){
+    msg(`Mengunggah foto dokumentasi ${i+1} dari ${files.length}…`);
+    const url=await compressAndUpload(files[i],"gallery");
+    photoRows.push({title:obj.title,description:"Dokumentasi kegiatan "+obj.title,image_url:url,activity_id:activityId,madrasah_id:obj.madrasah_id||null,taken_at:obj.activity_date||null,is_published:!!obj.is_published});
+   }
+   const {error:galleryError}=await db.from("gallery").insert(photoRows);
+   if(galleryError){msg("Kegiatan tersimpan, tetapi foto gagal ditautkan: "+galleryError.message);return;}
+  }
+ }else{
+  const query=editing?db.from(c.table).update(obj).eq("id",editing.id):db.from(c.table).insert(obj);
+  const {error}=await query;
+  if(error){msg("Gagal menyimpan: "+error.message);return}
+ }
+ msg(current==="activities"?"Kegiatan dan dokumentasi berhasil disimpan.":"Data berhasil disimpan.");resetForm();await loadLookups();await loadCurrent();
 });
 $("#cancelEdit").onclick=resetForm;$("#refreshBtn").onclick=async()=>{await loadLookups();await loadCurrent()};
 $("#loginForm").addEventListener("submit",async e=>{
