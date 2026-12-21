@@ -29,9 +29,32 @@ function renderTabs(){
  $("#tabs").innerHTML=Object.entries(configs).map(([k,c])=>`<button type="button" data-tab="${k}" class="${k===current?"active":""}">${esc(c.label)}</button>`).join("");
  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
 }
+const madrasahSections=[
+ {title:"A. Identitas Madrasah",fields:[
+  ["name","Nama madrasah","text",true],["level","Jenjang pendidikan","text"],["school_status","Status madrasah (negeri/swasta)","text"],["nsm","NSM","text"],["npsn","NPSN","text"],["npwp","NPWP madrasah","text"],["established_year","Tahun berdiri / mulai beroperasi","text"],["accreditation","Status / peringkat akreditasi","text"],["accreditation_date","Tanggal penetapan akreditasi","date"]]},
+ {title:"B. Penyelenggara dan Kepemilikan",fields:[
+  ["organizer_name","Nama yayasan / penyelenggara","text"],["ownership_status","Status kepemilikan madrasah","text"],["land_ownership_document","Surat / nomor dokumen kepemilikan tanah","textarea"],["founder_name","Nama pendiri (jika ada)","text"],["foundation_address","Alamat yayasan / pesantren","textarea"],["pesantren_character","Karakteristik pesantren / organisasi","text"]]},
+ {title:"C. Alamat dan Kontak",fields:[
+  ["address","Alamat lengkap madrasah","textarea"],["village","Desa / kelurahan","text"],["district","Kecamatan","text"],["regency","Kabupaten / kota","text"],["province","Provinsi","text"],["postal_code","Kode pos","text"],["phone","Telepon / WhatsApp publik","text"],["email","Email publik","email"],["geographic_location","Letak geografis dan batas wilayah","textarea"],["coordinates","Titik koordinat (latitude, longitude)","text"]]},
+ {title:"D. Kepala Madrasah",fields:[
+  ["head_name","Nama kepala madrasah","text"],["head_phone","Nomor HP kepala madrasah","text"],["head_sk_number","Nomor SK pengangkatan kepala madrasah","text"],["head_service_period","Masa kerja kepala madrasah","text"]]},
+ {title:"E. Kondisi Fisik dan Lingkungan",fields:[
+  ["land_area","Luas tanah","text"],["building_area","Luas bangunan","text"],["pesantren_area","Luas area pesantren (jika ada)","text"],["demographic_data","Data demografis / kondisi lingkungan sekitar","textarea"],["facilities_description","Sarana dan prasarana","textarea"]]},
+ {title:"F. Profil dan Arah Pengembangan",fields:[
+  ["profile","Sejarah dan gambaran umum madrasah","textarea"],["vision","Visi","textarea"],["mission","Misi","textarea"],["goals","Tujuan madrasah","textarea"],["educator_data","Data pendidik dan tenaga kependidikan","textarea"],["student_data","Data peserta didik","textarea"]]},
+ {title:"G. Foto dan Publikasi",fields:[
+  ["logo_url","Foto / logo madrasah","image-upload"],["is_published","Tampilkan di website","checkbox"]]}
+];
 function renderForm(){
  const c=configs[current];$("#formTitle").textContent=(editing?"Ubah: ":"Tambah: ")+c.label;
  if(current==="site_content"){renderSiteContentForm();return;}
+ if(current==="madrasahs"){
+  const details=editing?.profile_details&&typeof editing.profile_details==="object"?editing.profile_details:{};
+  $("#formFields").innerHTML=madrasahSections.map(section=>`<section class="admin-form-section"><h3>${esc(section.title)}</h3><div class="admin-form-grid">${section.fields.map(fieldHtml).join("")}</div></section>`).join("");
+  const form=$("#dataForm");
+  madrasahSections.flatMap(x=>x.fields).forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=(n in (editing||{}))?editing[n]:details[n];if(t==="checkbox")el.checked=v===undefined?true:!!v;else if(t==="image-upload"){form.elements[n+"_url"].value=v??"";}else el.value=v??"";});
+  return;
+ }
  $("#formFields").innerHTML=c.cols.map(fieldHtml).join("");
  if(editing){const form=$("#dataForm");c.cols.forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=editing[n];if(t==="checkbox")el.checked=!!v;else if(t==="image-upload"){form.elements[n+"_url"].value=v??"";}else el.value=v??"";});}
 }
@@ -104,10 +127,15 @@ $("#dataForm").addEventListener("submit",async e=>{
   siteContent=next;msg("Profil dan tampilan website berhasil disimpan.");return;
  }
  const c=configs[current],obj={};
- for(const [n,,t] of c.cols){const el=e.target.elements[n];if(!el)continue;let v=t==="checkbox"?el.checked:el.value;
-  if(t==="image-upload"){const file=el.files?.[0];const urlInput=e.target.elements[n+"_url"];if(file){msg("Mengompres dan mengunggah foto…");v=await compressAndUpload(file,current==="gallery"?"gallery":"madrasahs");}else{v=urlInput?.value||editing?.[n]||"";} }
-  if(t==="number")v=v===""?0:Number(v);if(v!==""&&v!==null)obj[n]=v;
+ const fields=current==="madrasahs"?madrasahSections.flatMap(x=>x.fields):c.cols;
+ const detailFields=new Set(current==="madrasahs"?madrasahSections.flatMap(x=>x.fields.map(f=>f[0])).filter(n=>!c.cols.some(f=>f[0]===n)):[]);
+ const details={...(editing?.profile_details||{})};
+ for(const [n,,t] of fields){const el=e.target.elements[n];if(!el)continue;let v=t==="checkbox"?el.checked:el.value;
+  if(t==="image-upload"){const file=el.files?.[0];const urlInput=e.target.elements[n+"_url"];if(file){msg("Mengompres dan mengunggah foto…");v=await compressAndUpload(file,current==="gallery"?"gallery":"madrasahs");}else{v=urlInput?.value||editing?.[n]||details[n]||"";} }
+  if(detailFields.has(n)){if(v!==""&&v!==null)details[n]=v;else delete details[n];}
+  else if(v!==""&&v!==null)obj[n]=v;
  }
+ if(current==="madrasahs")obj.profile_details=details;
  if(!editing&&current==="activities"&&!obj.status)obj.status="Terjadwal";
  const query=editing?db.from(c.table).update(obj).eq("id",editing.id):db.from(c.table).insert(obj);
  const {error}=await query;

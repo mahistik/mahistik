@@ -1,0 +1,20 @@
+PEMBARUAN FORM TAMBAH MADRASAH MAHISTIK
+
+Formulir kini memakai acuan profil madrasah yang lebih lengkap dan dibagi menjadi:
+A. Identitas Madrasah
+B. Penyelenggara dan Kepemilikan
+C. Alamat dan Kontak
+D. Kepala Madrasah
+E. Kondisi Fisik dan Lingkungan
+F. Profil dan Arah Pengembangan
+G. Foto dan Publikasi
+
+Kolom yang belum memiliki data boleh dibiarkan kosong. Data tambahan disimpan pada kolom JSONB profile_details, sedangkan kolom inti yang telah digunakan website tetap dipertahankan.
+
+LANGKAH PEMASANGAN
+1. Buka Supabase > SQL Editor.
+2. Buka file supabase-madrasah-profile-fields.sql dari paket ini, salin seluruh isinya, lalu Run satu kali.
+3. Setelah SQL berhasil, unggah/ganti file admin.js di repositori GitHub dengan admin.js dari paket ini.
+4. Commit perubahan, lalu buka admin.html dan tekan Ctrl+Shift+R.
+
+File lain tidak perlu diganti. Data madrasah yang sudah ada tidak dihapus.

@@ -92,3 +92,9 @@
 body{padding-bottom:92px}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 0;box-shadow:0 -4px 18px #102c2018}
 @media(max-width:650px){body{padding-bottom:116px}footer{padding:9px 0}.foot{gap:3px}.foot p{font-size:10px}}
+
+/* Pengelompokan formulir profil madrasah */
+.admin-form-section{grid-column:1/-1;margin:12px 0 20px;padding:18px;border:1px solid #e7e4dc;border-radius:14px;background:#fffdf9}
+.admin-form-section h3{margin:0 0 16px;color:#123f31;font-size:1.12rem}
+.admin-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.admin-form-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
