@@ -11,7 +11,8 @@ $("#profileDetails").innerHTML=[c.profile_name?`<h3>${safe(c.profile_name)}</h3>
 $("#contactEyebrow").textContent=c.site_contact_eyebrow||"TERHUBUNG";
 $("#contactTitle").textContent=c.site_contact_title||"Mari bertumbuh bersama madrasah.";
 $("#contactText").textContent=c.site_contact_text||"Informasi kontak resmi dapat ditambahkan oleh pengelola.";
-$("#contactLinks").innerHTML=[c.profile_phone?`<a href="tel:${safe(c.profile_phone)}">Telepon</a>`:"",c.profile_email?`<a href="mailto:${safe(c.profile_email)}">Email</a>`:""].filter(Boolean).join(" · ");
+const whatsappNumber=String(c.profile_phone||"").replace(/\D/g,"").replace(/^0/,"62");
+$("#contactLinks").innerHTML=[whatsappNumber?`<a href="https://wa.me/${whatsappNumber}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:"",c.profile_email?`<a href="mailto:${safe(c.profile_email)}">Email</a>`:""].filter(Boolean).join(" · ");
 $("#footerName").textContent=c.site_name||d.site.name;$("#footerSub").textContent=c.site_subtitle||d.site.subtitle;
 if(c.site_footer_text)$("#footerText").textContent=c.site_footer_text;
 const navMap={nav_profile:"Profil",nav_madrasah:"Madrasah Dampingan",nav_program:"Program",nav_agenda:"Agenda",nav_reports:"Laporan Kerja",nav_scholarly:"Karya Ilmiah",nav_publications:"Publikasi",nav_gallery:"Galeri",nav_contact:"Kontak"};
