@@ -31,6 +31,7 @@ function renderTabs(){
 }
 function renderForm(){
  const c=configs[current];$("#formTitle").textContent=(editing?"Ubah: ":"Tambah: ")+c.label;
+ if(current==="site_content"){renderSiteContentForm();return;}
  $("#formFields").innerHTML=c.cols.map(fieldHtml).join("");
  if(editing){const form=$("#dataForm");c.cols.forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=editing[n];if(t==="checkbox")el.checked=!!v;else if(t==="image-upload"){form.elements[n+"_url"].value=v??"";}else el.value=v??"";});}
 }
@@ -47,7 +48,10 @@ async function loadLookups(){
  lookups.madrasahs=m.data||[];lookups.activities=a.data||[];lookups.programs=p.data||[];
 }
 async function loadCurrent(){
- const c=configs[current];msg("Memuat "+c.label.toLowerCase()+"…");
+ const c=configs[current];
+ if(current==="site_content"){const panel=$("#listTitle").closest(".admin-panel");if(panel)panel.hidden=true;await loadSiteContent();return;}
+ const panel=$("#listTitle").closest(".admin-panel");if(panel)panel.hidden=false;
+ msg("Memuat "+c.label.toLowerCase()+"…");
  const {data,error}=await db.from(c.table).select("*").order("created_at",{ascending:false});
  if(error){msg("Tidak dapat memuat data: "+error.message);return}
  rows[current]=data||[];renderList();msg("Data berhasil dimuat.");
@@ -94,7 +98,7 @@ $("#dataForm").addEventListener("submit",async e=>{
   const {data:existing,error:readError}=await db.from("site_settings").select("id").eq("setting_key","public_site_content").maybeSingle();
   if(readError){msg("Gagal memeriksa pengaturan: "+readError.message);return;}
   const result=existing
-   ? await db.from("site_settings").update({setting_value:next,updated_at:new Date().toISOString()}).eq("id",existing.id)
+   ? await db.from("site_settings").update({setting_value:next}).eq("id",existing.id)
    : await db.from("site_settings").insert({setting_key:"public_site_content",setting_value:next});
   if(result.error){msg("Gagal menyimpan pengaturan: "+result.error.message);return;}
   siteContent=next;msg("Profil dan tampilan website berhasil disimpan.");return;
