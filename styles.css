@@ -113,3 +113,43 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 0;box-shado
 .profile-socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
 .profile-social-link{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:20px;color:var(--green2);font-size:12px;font-weight:700;text-decoration:none;background:#fbfaf6}
 @media(max-width:650px){.profile-layout{grid-template-columns:1fr;gap:18px}.profile-portrait-wrap{max-width:250px;min-height:0;aspect-ratio:4/5;margin:0 auto}.profile-details{padding:22px 20px}.profile-info-row{grid-template-columns:90px minmax(0,1fr);gap:8px}}
+
+
+/* Perbaikan hero pada layar ponsel: foto tidak menimpa teks dan tombol */
+@media (max-width:650px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+    padding: 42px 0 78px;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+  .hero-copy h1,
+  .hero-copy > p {
+    overflow-wrap: anywhere;
+  }
+  .hero-art {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: 24px;
+    padding: 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .hero-photo {
+    display: block;
+    width: min(100%, 320px);
+    height: auto;
+    max-height: 320px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin: 0 auto;
+  }
+}
