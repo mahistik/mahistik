@@ -1,0 +1,36 @@
+{
+  "site": {
+    "name": "MAHISTIK",
+    "subtitle": "Jurnal Pendampingan Madrasah",
+    "tagline": "Sahabat madrasah untuk mewujudkan madrasah maju, bermutu, mendunia.",
+    "intro": "Ruang berbagi informasi, dokumentasi pendampingan, refleksi, dan praktik baik untuk mendukung madrasah yang maju, bermutu, dan mendunia.",
+    "profile": "Mahistik merupakan jurnal pendampingan madrasah yang memuat informasi, agenda, dokumentasi kegiatan, laporan kerja, dan praktik baik. Konten profil dan identitas pengelola dapat dilengkapi melalui berkas data website."
+  },
+  "madrasah": [
+    {
+      "name": "MTsN 3 Banyumas",
+      "level": "MTs Negeri",
+      "area": "Banyumas",
+      "summary": "Halaman profil madrasah pada situs lama. Lengkapi alamat, visi, misi, dan informasi terbaru setelah verifikasi.",
+      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/mtsn-3-banyumas"
+    },
+    {
+      "name": "MA Al Falah Rawalo",
+      "level": "Madrasah Aliyah",
+      "area": "Rawalo, Banyumas",
+      "summary": "Halaman profil madrasah pada situs lama. Lengkapi profil dan informasi terbaru setelah verifikasi.",
+      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/ma-al-falah-rawalo"
+    },
+    {
+      "name": "MTs Miftahul Huda Rawalo",
+      "level": "Madrasah Tsanawiyah",
+      "area": "Rawalo, Banyumas",
+      "summary": "Halaman profil madrasah pada situs lama. Lengkapi profil dan informasi terbaru setelah verifikasi.",
+      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/mts-miftahul-huda-rawalo"
+    }
+  ],
+  "activities": [],
+  "reports": [],
+  "posts": [],
+  "gallery": []
+}
