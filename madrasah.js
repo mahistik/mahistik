@@ -22,6 +22,18 @@ const physicalFields=[
 function section(title,html){return `<section class="school-profile-section"><h2>${titleCaseLabel(title)}</h2>${html}</section>`}
 function factsFor(d,list){return list.map(([k,label])=>d[k]?`<div class="profile-fact"><b>${titleCaseLabel(label)}</b><span>${esc(d[k])}</span></div>`:"").filter(Boolean).join("")}
 function prose(title,value){return value?`<div class="profile-subsection"><h3>${titleCaseLabel(title)}</h3><div class="profile-prose">${esc(value)}</div></div>`:""}
+function applySiteBrand(content={}){
+ const name=content.site_name||"MAHISTIK";
+ const subtitle=content.site_subtitle||"Jurnal Pendampingan Madrasah";
+ const brandName=document.querySelector("#profileBrandName");
+ const brandSub=document.querySelector("#profileBrandSub");
+ const footerName=document.querySelector("#profileFooterName");
+ const footerSub=document.querySelector("#profileFooterSub");
+ if(brandName)brandName.textContent=name;
+ if(brandSub)brandSub.textContent=subtitle;
+ if(footerName)footerName.textContent=name;
+ if(footerSub)footerSub.textContent=subtitle;
+}
 function render(s,gallery){
  const d={...(s.profile_details||{}),...s};
  const area=[d.village,d.district,d.regency,d.province].filter(Boolean).join(", ");
@@ -50,7 +62,12 @@ function render(s,gallery){
  if(!id){$("#schoolProfile").innerHTML='<div class="wrap profile-error">Profil madrasah tidak ditemukan. <a href="index.html#madrasah">Kembali ke direktori</a>.</div>';return;}
  if(!window.supabase||!window.MAHISTIK_SUPABASE_URL){$("#schoolProfile").innerHTML='<div class="wrap profile-error">Koneksi data belum tersedia.</div>';return;}
  const db=window.supabase.createClient(window.MAHISTIK_SUPABASE_URL,window.MAHISTIK_SUPABASE_ANON_KEY);
- const {data:s,error}=await db.from("madrasahs").select("*").eq("id",id).eq("is_published",true).maybeSingle();
+ const [schoolResult,settingsResult]=await Promise.all([
+  db.from("madrasahs").select("*").eq("id",id).eq("is_published",true).maybeSingle(),
+  db.from("site_settings").select("setting_value").eq("setting_key","public_site_content").maybeSingle()
+ ]);
+ const {data:s,error}=schoolResult;
+ applySiteBrand(settingsResult.error?{}:(settingsResult.data?.setting_value||{}));
  if(error||!s){$("#schoolProfile").innerHTML='<div class="wrap profile-error">Profil tidak ditemukan atau belum dipublikasikan. <a href="index.html#madrasah">Kembali ke direktori</a>.</div>';return;}
  const {data:g,error:ge}=await db.from("gallery").select("id,title,description,image_url,taken_at").eq("madrasah_id",id).eq("is_published",true).order("taken_at",{ascending:false});
  render(s,ge?[]:(g||[]).filter(x=>x.image_url));
