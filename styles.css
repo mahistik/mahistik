@@ -85,3 +85,9 @@
 .program-gallery img{display:block;width:100%;height:220px;object-fit:cover}
 .program-gallery figcaption{font-size:11px;color:var(--muted);padding:10px 12px}
 @media(max-width:650px){.program-hero{padding:42px 0 50px}.program-activity-card{padding:18px}.program-gallery{grid-template-columns:1fr 1fr}.program-gallery img{height:155px}}
+
+
+/* Footer tetap terlihat di bawah layar saat halaman digulir */
+body{padding-bottom:92px}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 0;box-shadow:0 -4px 18px #102c2018}
+@media(max-width:650px){body{padding-bottom:116px}footer{padding:9px 0}.foot{gap:3px}.foot p{font-size:10px}}
