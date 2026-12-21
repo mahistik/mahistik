@@ -14,3 +14,4 @@
 .program-card{min-height:155px}
 [hidden]{display:none!important}
 .school-card{align-self:start}
+\n/* Galeri dari Supabase */\n.gallery-tile img{display:block;width:100%;height:220px;object-fit:cover;border-radius:12px 12px 0 0}.gallery-tile span{display:block;padding:12px}\n
