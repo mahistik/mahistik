@@ -52,3 +52,15 @@
 #brandPhoto:not(.has-photo) {
   display: none !important;
 }
+
+
+/* Tata letak profil: foto di kiri, identitas di kanan */
+.profile-layout{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px;align-items:start;margin:18px 0 32px}
+.profile-portrait-wrap{width:100%;max-width:300px;aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(145deg,#e7eee7,#f4ead7);border:1px solid var(--line);box-shadow:0 12px 30px #183b2812}
+.profile-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0}
+.profile-portrait[hidden],.profile-portrait-placeholder[hidden]{display:none}
+.profile-portrait-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:var(--green2);font:22px Georgia}
+.profile-details{margin:0;max-width:none;min-height:180px;padding:26px}
+.profile-details:empty{display:none}
+.profile-details h3{font-size:30px}
+@media(max-width:650px){.profile-layout{grid-template-columns:1fr;gap:18px}.profile-portrait-wrap{max-width:260px;aspect-ratio:4/5;margin:0 auto}.profile-details{padding:20px}}
