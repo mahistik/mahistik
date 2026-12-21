@@ -36,3 +36,33 @@ Prototype website statis Mahistik dengan gaya hijau tua, krem, dan emas.
 
 ## Lisensi
 Silakan sesuaikan dan gunakan untuk proyek Mahistik.
+
+
+## Migrasi konten tahap awal
+Tiga halaman madrasah yang berhasil dibaca dari Google Sites telah dimasukkan ke `data.json` dan sekarang ditampilkan langsung di website baru melalui bagian **Madrasah Dampingan → Baca profil lengkap**. Kartu madrasah tidak lagi mengarahkan pengunjung ke Google Sites. URL sumber disimpan di data untuk referensi pengelola, bukan sebagai tautan navigasi publik.
+
+Halaman sumber yang diperiksa:
+- https://sites.google.com/view/istikomah/madrasah-dampingan/mtsn-3-banyumas
+- https://sites.google.com/view/istikomah/madrasah-dampingan/ma-al-falah-rawalo
+- https://sites.google.com/view/istikomah/madrasah-dampingan/mts-miftahul-huda-rawalo
+
+Konten agenda, laporan, publikasi, dan galeri belum diisi karena inventarisasi halaman lain dan aset Google Sites belum tuntas. Jangan menganggap bagian kosong sebagai data yang sudah dimigrasikan.
+
+
+## Struktur untuk skala 30+ madrasah dan program kerja
+- Direktori madrasah mendukung banyak entri dan pencarian berdasarkan nama/lokasi.
+- Kategori program kerja disiapkan sebagai taksonomi terpusat:
+  1. Pengembangan Profesi
+  2. Program Hubungan Masyarakat
+  3. Program Sarana dan Prasarana
+  4. Program Kesiswaan
+  5. Program Kurikulum
+  6. Pendampingan Penilaian
+  7. Pendampingan Persiapan
+  8. Sambangan / Anjangsana
+  9. Pengabdian Masyarakat
+  10. Penilaian Kinerja
+  11. Berbagi File (istilah sementara, perlu konfirmasi)
+  12. Rapat Koordinasi (Rakor)
+- Disiapkan bagian Karya Ilmiah yang terpisah dari publikasi umum.
+- Rencana struktur data setiap aktivitas/laporan ke depan: tanggal, kategori program, satu atau beberapa madrasah terkait, tujuan, ringkasan, hasil, tindak lanjut, lampiran, dan status publikasi.

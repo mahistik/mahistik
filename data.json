@@ -3,34 +3,137 @@
     "name": "MAHISTIK",
     "subtitle": "Jurnal Pendampingan Madrasah",
     "tagline": "Sahabat madrasah untuk mewujudkan madrasah maju, bermutu, mendunia.",
-    "intro": "Ruang berbagi informasi, dokumentasi pendampingan, refleksi, dan praktik baik untuk mendukung madrasah yang maju, bermutu, dan mendunia.",
-    "profile": "Mahistik merupakan jurnal pendampingan madrasah yang memuat informasi, agenda, dokumentasi kegiatan, laporan kerja, dan praktik baik. Konten profil dan identitas pengelola dapat dilengkapi melalui berkas data website."
+    "intro": "Selamat datang di Mahistik Blog. Terima kasih sudah berkunjung. Mahistik merupakan jurnal yang menyajikan informasi seputar kegiatan pendampingan kepengawasan di wilayah dampingan. Semoga blog ini memberikan manfaat dan keberkahan bagi semuanya.",
+    "profile": "Mahistik merupakan jurnal pendampingan madrasah yang menyajikan informasi kegiatan pendampingan kepengawasan, profil madrasah dampingan, dokumentasi, refleksi, dan praktik baik."
   },
   "madrasah": [
     {
       "name": "MTsN 3 Banyumas",
       "level": "MTs Negeri",
-      "area": "Banyumas",
-      "summary": "Halaman profil madrasah pada situs lama. Lengkapi alamat, visi, misi, dan informasi terbaru setelah verifikasi.",
-      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/mtsn-3-banyumas"
+      "area": "Sumbang, Banyumas",
+      "summary": "Profil madrasah dan unsur pimpinan yang tercantum pada halaman sumber.",
+      "address": "Jalan Raya Silado No. 07, Kecamatan Sumbang, Kabupaten Banyumas",
+      "leaders": [
+        "Kepala Madrasah: Syarif Hidayat, S.Ag.",
+        "Kepala TU: Ali Munif, M.Pd.I",
+        "Waka Kurikulum: Laely Mahmudah, S.Si., M.Pd.",
+        "Waka Kesiswaan: Ibni Ali Arifin, S.Pd.I",
+        "Waka Sarpras: Riyadul Maki Aji Mahardika, S.Pd.",
+        "Waka Humas: Latifatul Azizah, M.Pd."
+      ],
+      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/mtsn-3-banyumas",
+      "verification": "Konten yang berhasil dibaca dari halaman sumber mencakup nama pimpinan dan alamat. Bagian profil lainnya belum tersedia pada hasil pembacaan."
     },
     {
       "name": "MA Al Falah Rawalo",
       "level": "Madrasah Aliyah",
       "area": "Rawalo, Banyumas",
-      "summary": "Halaman profil madrasah pada situs lama. Lengkapi profil dan informasi terbaru setelah verifikasi.",
-      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/ma-al-falah-rawalo"
+      "summary": "Madrasah Aliyah di bawah naungan Yayasan Putra Al Falah Rawalo, Desa Banjarparakan, Kecamatan Rawalo, Kabupaten Banyumas.",
+      "address": "Jl. HM. Bachrun No. 36, Banjarparakan, Rawalo, Banyumas",
+      "facts": [
+        "Tahun berdiri: 2019",
+        "NPSN: 70008505",
+        "NSM: 131233020021",
+        "Akreditasi: C"
+      ],
+      "vision": "Terbentuknya akhlaq mulia, berilmu pengetahuan, unggul dalam prestasi, berwawasan lingkungan.",
+      "mission": [
+        "Menyelenggarakan pendidikan madrasah khas pesantren yang berkesinambungan dengan kurikulum yang berlaku.",
+        "Meningkatkan pencapaian prestasi akademik dan nonakademik melalui kegiatan intrakurikuler maupun ekstrakurikuler.",
+        "Meningkatkan kerja sama dengan stakeholder dalam mengembangkan madrasah.",
+        "Mengembangkan keyakinan warga madrasah bahwa madrasah mampu berprestasi dan berkompetitif.",
+        "Menciptakan kehidupan madrasah yang berbudaya religius dan bermartabat.",
+        "Memenuhi Standar Kompetensi Lulusan sesuai standar nasional dan kebutuhan peserta didik dalam konteks global.",
+        "Memenuhi standar kurikulum yang sesuai dengan kebutuhan kompetensi peserta didik.",
+        "Mengembangkan pembelajaran aktif, inovatif, kreatif, efektif, dan menyenangkan.",
+        "Memberdayakan sistem penilaian autentik untuk meningkatkan motivasi belajar.",
+        "Menerapkan manajemen perubahan sebagai strategi percepatan pembaruan madrasah.",
+        "Meningkatkan kompetensi pendidik dan tenaga kependidikan melalui pengembangan keprofesian berkelanjutan.",
+        "Memenuhi standar sarana dan prasarana secara bertahap dan terukur.",
+        "Menggunakan lingkungan madrasah sebagai media dan sumber belajar."
+      ],
+      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/ma-al-falah-rawalo",
+      "verification": "Profil, identitas, visi, dan misi disalin dari halaman sumber; mohon tinjau kembali kesesuaian data terkini sebelum dipublikasikan."
     },
     {
       "name": "MTs Miftahul Huda Rawalo",
       "level": "Madrasah Tsanawiyah",
-      "area": "Rawalo, Banyumas",
-      "summary": "Halaman profil madrasah pada situs lama. Lengkapi profil dan informasi terbaru setelah verifikasi.",
-      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/mts-miftahul-huda-rawalo"
+      "area": "Pesawahan, Rawalo, Banyumas",
+      "summary": "MTs Miftahul Huda berada di lingkungan Pondok Pesantren Miftahul Huda Pesawahan dan diselenggarakan oleh Yayasan BAKII.",
+      "address": "Komplek Pondok Pesantren Miftahul Huda Pesawahan, Kecamatan Rawalo, Kabupaten Banyumas",
+      "facts": [
+        "Penyelenggara: Pondok Pesantren Miftahul Huda Pesawahan / Yayasan BAKII",
+        "NSM: 121233020007",
+        "Akreditasi: A",
+        "Tahun berdiri/beroperasi: 16 Juli 1996",
+        "Luas tanah: 3.021 m²",
+        "Kepala Madrasah yang tercantum pada sumber: H. Khanan Masykur, M.Si."
+      ],
+      "vision": "Unggul, Nyantri, Mandiri, Berprestasi.",
+      "visionDetails": {
+        "Unggul": [
+          "Unggul dalam sains dan pencapaian kompetensi akademik.",
+          "Unggul dalam pemahaman agama dan pengetahuan lainnya.",
+          "Unggul dalam menghafal dan memahami kitab suci, sunnah Nabi, dan kitab kuning.",
+          "Unggul dalam pengembangan minat, bakat, dan potensi.",
+          "Unggul dalam lomba sains, agama, olahraga, dan seni.",
+          "Unggul dalam kedisiplinan dan cinta NKRI."
+        ],
+        "Nyantri": [
+          "Bersikap bersahaja, tawadhu, dan takzim kepada guru.",
+          "Mematuhi dan menyayangi orang tua serta keluarga.",
+          "Mencintai agama, akhirat, dan negara.",
+          "Memiliki orientasi hidup yang bermanfaat.",
+          "Menghargai waktu dan kesempatan.",
+          "Siap menghadapi tantangan dan kesulitan hidup."
+        ],
+        "Mandiri": [
+          "Mengembangkan kurikulum sesuai tuntutan dan keadaan.",
+          "Membangun kemandirian peserta didik dalam kehidupan sehari-hari dan belajar.",
+          "Mandiri dalam bersikap dan bertindak.",
+          "Mengembangkan tanggung jawab dalam ucapan, sikap, dan tindakan."
+        ],
+        "Berprestasi": [
+          "Berprestasi dalam kompetisi antarmadrasah dari tingkat kabupaten hingga nasional.",
+          "Membangun keyakinan bahwa prestasi merupakan hal berharga.",
+          "Mengembangkan nilai prestasi individual peserta didik.",
+          "Menumbuhkan motivasi dan kebiasaan berprestasi.",
+          "Memanfaatkan waktu luang untuk kegiatan bermakna."
+        ]
+      },
+      "mission": [
+        "Menciptakan mutu pendidikan yang berkualitas.",
+        "Membentuk kepribadian yang berakhlaqul karimah.",
+        "Membentuk pribadi muslim yang mandiri.",
+        "Meningkatkan prestasi siswa.",
+        "Menumbuhkembangkan lingkungan sehat dan perilaku religius.",
+        "Menyelenggarakan pengembangan diri sesuai bakat dan minat peserta didik.",
+        "Menumbuhkembangkan sikap toleransi, tanggung jawab, kemandirian, kecakapan emosional, dan kepedulian terhadap lingkungan.",
+        "Meningkatkan motivasi berwirausaha berbasis lingkungan hidup dan teknologi.",
+        "Menumbuhkembangkan motivasi berprestasi.",
+        "Menumbuhkan karakter peduli lingkungan."
+      ],
+      "source": "https://sites.google.com/view/istikomah/madrasah-dampingan/mts-miftahul-huda-rawalo",
+      "verification": "Profil, identitas, visi, indikator visi, dan misi disalin dari halaman sumber. Nomor telepon pribadi dan nomor dokumen kepemilikan tanah tidak dimasukkan ke versi publik."
     }
   ],
   "activities": [],
   "reports": [],
   "posts": [],
-  "gallery": []
+  "gallery": [],
+  "programCategories": [
+    "Pengembangan Profesi",
+    "Program Hubungan Masyarakat",
+    "Program Sarana dan Prasarana",
+    "Program Kesiswaan",
+    "Program Kurikulum",
+    "Pendampingan Penilaian",
+    "Pendampingan Persiapan",
+    "Sambangan / Anjangsana",
+    "Pengabdian Masyarakat",
+    "Penilaian Kinerja",
+    "Berbagi File (istilah sementara)",
+    "Rapat Koordinasi (Rakor)"
+  ],
+  "scholarlyWorks": []
 }
