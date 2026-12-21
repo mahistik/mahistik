@@ -105,8 +105,13 @@ async function compressAndUpload(file,folder){
  const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
  const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
  const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.78));
+ let blob=null;
+ for(const quality of [0.78,0.70,0.62,0.54,0.46]){
+  blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
+  if(blob&&blob.size<=500*1024)break;
+ }
  if(!blob)throw new Error("Gagal mengompres gambar.");
+ if(blob.size>500*1024)throw new Error("Ukuran foto masih lebih dari 500 KB. Gunakan foto yang lebih kecil.");
  const path=`${folder}/${Date.now()}-${crypto.randomUUID()}.webp`;
  const {error}=await db.storage.from("mahistik-media").upload(path,blob,{contentType:"image/webp",upsert:false});
  if(error)throw error;
