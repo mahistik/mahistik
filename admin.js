@@ -2,13 +2,14 @@ const {createClient}=supabase;
 const db=createClient(window.MAHISTIK_SUPABASE_URL,window.MAHISTIK_SUPABASE_ANON_KEY);
 const $=s=>document.querySelector(s);
 const configs={
- madrasahs:{label:"Madrasah",table:"madrasahs",cols:[["name","Nama madrasah","text",true],["level","Jenjang","text"],["address","Alamat","text"],["district","Kecamatan","text"],["regency","Kabupaten","text"],["head_name","Kepala madrasah","text"],["phone","Telepon publik","text"],["email","Email publik","email"],["profile","Profil singkat","textarea"],["vision","Visi","textarea"],["mission","Misi","textarea"],["accreditation","Akreditasi","text"],["logo_url","URL logo","url"],["is_published","Tampilkan di website","checkbox"]],show:["name","level","district","regency","is_published"]},
+ site_content:{label:"Profil & Tampilan",table:"site_settings",cols:[],show:[]},
+ madrasahs:{label:"Madrasah",table:"madrasahs",cols:[["name","Nama madrasah","text",true],["level","Jenjang","text"],["address","Alamat","text"],["district","Kecamatan","text"],["regency","Kabupaten","text"],["head_name","Kepala madrasah","text"],["phone","Telepon publik","text"],["email","Email publik","email"],["profile","Profil singkat","textarea"],["vision","Visi","textarea"],["mission","Misi","textarea"],["accreditation","Akreditasi","text"],["logo_url","Foto / logo madrasah","image-upload"],["is_published","Tampilkan di website","checkbox"]],show:["name","level","district","regency","is_published"]},
  programs:{label:"Program",table:"programs",cols:[["name","Nama program","text",true],["description","Deskripsi","textarea"],["sort_order","Urutan tampil","number"],["is_active","Program aktif","checkbox"]],show:["name","sort_order","is_active"]},
  activities:{label:"Kegiatan",table:"activities",cols:[["title","Nama kegiatan","text",true],["program_id","Kategori program","fk:programs"],["madrasah_id","Madrasah","fk:madrasahs"],["activity_date","Tanggal kegiatan","date"],["start_time","Waktu mulai","time"],["end_time","Waktu selesai","time"],["location","Lokasi","text"],["description","Uraian kegiatan","textarea"],["status","Status","select:Terjadwal|Terlaksana|Ditunda"],["is_published","Tampilkan di website","checkbox"]],show:["title","activity_date","status","is_published"]},
  reports:{label:"Laporan kerja",table:"reports",cols:[["title","Judul laporan","text",true],["activity_id","Kegiatan terkait","fk:activities"],["madrasah_id","Madrasah","fk:madrasahs"],["program_id","Kategori program","fk:programs"],["report_date","Tanggal laporan","date"],["summary","Ringkasan pekerjaan","textarea"],["findings","Hasil / temuan","textarea"],["follow_up","Tindak lanjut","textarea"],["document_url","Tautan dokumen publik","url"],["is_published","Tampilkan di website","checkbox"]],show:["title","report_date","is_published"]},
  publications:{label:"Publikasi & karya",table:"publications",cols:[["title","Judul","text",true],["author","Penulis","text"],["publication_type","Jenis publikasi","text"],["abstract","Abstrak / ringkasan","textarea"],["content","Isi (opsional)","textarea"],["file_url","Tautan publik","url"],["published_date","Tanggal publikasi","date"],["is_published","Tampilkan di website","checkbox"]],show:["title","publication_type","published_date","is_published"]},
  shared_files:{label:"Berbagi file",table:"shared_files",cols:[["title","Nama dokumen","text",true],["description","Deskripsi","textarea"],["category","Kategori","text"],["file_url","Tautan file publik","url",true],["file_name","Nama file","text"],["is_published","Tampilkan di website","checkbox"]],show:["title","category","is_published"]},
- gallery:{label:"Galeri",table:"gallery",cols:[["title","Judul foto","text",true],["description","Keterangan","textarea"],["image_url","URL gambar publik","url",true],["activity_id","Kegiatan terkait","fk:activities"],["madrasah_id","Madrasah","fk:madrasahs"],["taken_at","Tanggal foto","date"],["is_published","Tampilkan di website","checkbox"]],show:["title","taken_at","is_published"]}
+ gallery:{label:"Galeri",table:"gallery",cols:[["title","Judul foto","text",true],["description","Keterangan","textarea"],["image_url","Foto galeri","image-upload",true],["activity_id","Kegiatan terkait","fk:activities"],["madrasah_id","Madrasah","fk:madrasahs"],["taken_at","Tanggal foto","date"],["is_published","Tampilkan di website","checkbox"]],show:["title","taken_at","is_published"]}
 };
 let current="madrasahs", rows={}, lookups={}, editing=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -20,6 +21,7 @@ function fieldHtml(c){
  else if(type==="checkbox")input=`<label style="display:flex;gap:9px;align-items:center"><input style="width:auto" type="checkbox" name="${name}" value="true" checked> Ya</label>`;
  else if(type.startsWith("select:"))input=`<select name="${name}">${type.slice(7).split("|").map(x=>`<option>${esc(x)}</option>`).join("")}</select>`;
  else if(type==="textarea")input=`<textarea name="${name}"></textarea>`;
+ else if(type==="image-upload")input=`<input name="${name}" type="file" accept="image/*"><small class="admin-small">Foto akan dikompres menjadi WebP sebelum diunggah.</small><input name="${name}_url" type="url" placeholder="Atau tempel URL gambar yang sudah ada">`;
  else input=`<input name="${name}" type="${type}" ${type==="number"?'step="1"':''} ${required?"required":""}>`;
  return `<div class="admin-field"><label>${esc(label)}${required?" *":""}</label>${input}</div>`;
 }
@@ -30,7 +32,7 @@ function renderTabs(){
 function renderForm(){
  const c=configs[current];$("#formTitle").textContent=(editing?"Ubah: ":"Tambah: ")+c.label;
  $("#formFields").innerHTML=c.cols.map(fieldHtml).join("");
- if(editing){const form=$("#dataForm");c.cols.forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=editing[n];if(t==="checkbox")el.checked=!!v;else el.value=v??"";});}
+ if(editing){const form=$("#dataForm");c.cols.forEach(([n,,t])=>{const el=form.elements[n];if(!el)return;const v=editing[n];if(t==="checkbox")el.checked=!!v;else if(t==="image-upload"){form.elements[n+"_url"].value=v??"";}else el.value=v??"";});}
 }
 function renderList(){
  const c=configs[current], data=rows[current]||[];
@@ -51,10 +53,57 @@ async function loadCurrent(){
  rows[current]=data||[];renderList();msg("Data berhasil dimuat.");
 }
 async function selectTab(k){current=k;editing=null;renderTabs();renderForm();await loadCurrent()}
+let siteContent={};
+const siteFields=[
+ ["profile_name","Nama pemilik / profil","text"],["profile_job","Pekerjaan / jabatan","text"],["profile_address","Alamat","textarea"],["profile_phone","Nomor kontak publik","text"],["profile_email","Email kontak publik","email"],["profile_photo_url","Foto profil bulat","image-upload"],["hero_photo_url","Foto utama beranda","image-upload"],["profile_social_instagram","Instagram (URL)","url"],["profile_social_facebook","Facebook (URL)","url"],["profile_social_youtube","YouTube (URL)","url"],["profile_social_linkedin","LinkedIn (URL)","url"],
+ ["site_name","Nama website","text"],["site_subtitle","Subjudul banner","text"],["site_tagline","Judul utama beranda","textarea"],["site_intro","Pengantar beranda","textarea"],["site_profile","Teks bagian Profil","textarea"],["site_contact_title","Judul bagian Kontak","text"],["site_contact_text","Teks bagian Kontak","textarea"],["site_footer_text","Teks footer","textarea"],
+ ["nav_profile","Nama menu Profil","text"],["nav_madrasah","Nama menu Madrasah Dampingan","text"],["nav_program","Nama menu Program","text"],["nav_agenda","Nama menu Agenda","text"],["nav_reports","Nama menu Laporan Kerja","text"],["nav_scholarly","Nama menu Karya Ilmiah","text"],["nav_publications","Nama menu Publikasi","text"],["nav_gallery","Nama menu Galeri","text"],["nav_contact","Nama menu Kontak","text"],
+ ["heading_profile","Judul bagian Profil","text"],["heading_madrasah","Judul bagian Madrasah","text"],["heading_program","Judul bagian Program","text"],["heading_agenda","Judul bagian Agenda","text"],["heading_reports","Judul bagian Laporan Kerja","text"],["heading_scholarly","Judul bagian Karya Ilmiah","text"],["heading_publications","Judul bagian Publikasi","text"],["heading_gallery","Judul bagian Galeri","text"]
+];
+async function loadSiteContent(){
+ msg("Memuat profil dan pengaturan tampilan…");
+ const {data,error}=await db.from("site_settings").select("setting_value").eq("setting_key","public_site_content").maybeSingle();
+ if(error){msg("Belum dapat membaca pengaturan. Jalankan SQL tambahan yang ada di paket revisi. "+error.message);return;}
+ siteContent=data?.setting_value||{};
+ renderSiteContentForm();msg("Pengaturan website siap diedit.");
+}
+function renderSiteContentForm(){
+ $("#formFields").innerHTML=siteFields.map(([n,label,type])=>`<div class="admin-field"><label>${esc(label)}</label>${type==="textarea"?`<textarea name="${n}">${esc(siteContent[n]||"")}</textarea>`:type==="image-upload"?`<input name="${n}" type="file" accept="image/*"><small class="admin-small">Pilih foto untuk dikompres otomatis, atau gunakan URL lama:</small><input name="${n}_url" type="url" value="${esc(siteContent[n]||"")}" placeholder="URL gambar">`:`<input name="${n}" type="${type}" value="${esc(siteContent[n]||"")}">`}</div>`).join("");
+}
 function resetForm(){editing=null;renderForm()}
+async function compressAndUpload(file,folder){
+ if(!file)return null;
+ if(!file.type.startsWith("image/"))throw new Error("Pilih berkas gambar.");
+ const img=await createImageBitmap(file);
+ const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
+ const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+ const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.78));
+ if(!blob)throw new Error("Gagal mengompres gambar.");
+ const path=`${folder}/${Date.now()}-${crypto.randomUUID()}.webp`;
+ const {error}=await db.storage.from("mahistik-media").upload(path,blob,{contentType:"image/webp",upsert:false});
+ if(error)throw error;
+ return db.storage.from("mahistik-media").getPublicUrl(path).data.publicUrl;
+}
 $("#dataForm").addEventListener("submit",async e=>{
- e.preventDefault();const c=configs[current],obj={};
- c.cols.forEach(([n,,t])=>{const el=e.target.elements[n];if(!el)return;let v=t==="checkbox"?el.checked:el.value;if(t==="number")v=v===""?0:Number(v);if(v!==""&&v!==null)obj[n]=v;});
+ e.preventDefault();
+ if(current==="site_content"){
+  const next={};
+  for(const [n,,type] of siteFields){const el=e.target.elements[n];if(type==="image-upload"){const file=el.files?.[0];next[n]=file?await compressAndUpload(file,n==="profile_photo_url"?"profile":"hero"):e.target.elements[n+"_url"].value.trim();}else next[n]=el.value.trim();}
+  msg("Menyimpan pengaturan website…");
+  const {data:existing,error:readError}=await db.from("site_settings").select("id").eq("setting_key","public_site_content").maybeSingle();
+  if(readError){msg("Gagal memeriksa pengaturan: "+readError.message);return;}
+  const result=existing
+   ? await db.from("site_settings").update({setting_value:next,updated_at:new Date().toISOString()}).eq("id",existing.id)
+   : await db.from("site_settings").insert({setting_key:"public_site_content",setting_value:next});
+  if(result.error){msg("Gagal menyimpan pengaturan: "+result.error.message);return;}
+  siteContent=next;msg("Profil dan tampilan website berhasil disimpan.");return;
+ }
+ const c=configs[current],obj={};
+ for(const [n,,t] of c.cols){const el=e.target.elements[n];if(!el)continue;let v=t==="checkbox"?el.checked:el.value;
+  if(t==="image-upload"){const file=el.files?.[0];const urlInput=e.target.elements[n+"_url"];if(file){msg("Mengompres dan mengunggah foto…");v=await compressAndUpload(file,current==="gallery"?"gallery":"madrasahs");}else{v=urlInput?.value||editing?.[n]||"";} }
+  if(t==="number")v=v===""?0:Number(v);if(v!==""&&v!==null)obj[n]=v;
+ }
  if(!editing&&current==="activities"&&!obj.status)obj.status="Terjadwal";
  const query=editing?db.from(c.table).update(obj).eq("id",editing.id):db.from(c.table).insert(obj);
  const {error}=await query;

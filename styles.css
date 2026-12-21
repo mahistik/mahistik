@@ -14,4 +14,15 @@
 .program-card{min-height:155px}
 [hidden]{display:none!important}
 .school-card{align-self:start}
-\n/* Galeri dari Supabase */\n.gallery-tile img{display:block;width:100%;height:220px;object-fit:cover;border-radius:12px 12px 0 0}.gallery-tile span{display:block;padding:12px}\n
+\n/* Galeri dari Supabase */\n.gallery-tile img{display:block;width:100%;height:220px;object-fit:cover;border-radius:12px 12px 0 0}.gallery-tile span{display:block;padding:12px}\n\n.school-photo{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:14px}.gallery-tile img{display:block;width:100%;height:220px;object-fit:cover;border-radius:12px 12px 0 0}.gallery-tile span{display:block;padding:12px}\n
+/* Foto profil dan hero Mahistik */
+.brand-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #d7bd7a;background:#ffffff18}
+.brand-photo:not(.has-photo){display:none}
+.hero-art{display:flex;align-items:center;justify-content:center;min-width:0}
+.hero-photo{width:min(100%,470px);height:390px;object-fit:cover;border-radius:22px;box-shadow:0 22px 55px #061e1680;border:1px solid #ffffff30}
+.hero-photo:not(.has-photo){visibility:hidden}
+.profile-details{margin:18px 0 28px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;max-width:760px}
+.profile-details h3{margin:0 0 8px;color:var(--green);font:26px Georgia}
+.profile-details p{margin:7px 0}
+.profile-details a,.contact-links a{color:var(--green2);font-weight:650}
+.contact-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
