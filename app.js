@@ -7,7 +7,15 @@ $("#brandName").textContent=c.site_name||d.site.name;$("#brandSub").textContent=
 if(c.profile_photo_url){$("#brandPhoto").src=c.profile_photo_url;$("#brandPhoto").classList.add("has-photo");}else{$("#brandPhoto").classList.remove("has-photo");$("#brandPhoto").src="";}
 const portrait=$("#profilePortrait"),portraitPlaceholder=$("#profilePortraitPlaceholder");if(portrait){if(c.profile_photo_url){portrait.src=c.profile_photo_url;portrait.hidden=false;if(portraitPlaceholder)portraitPlaceholder.hidden=true;}else{portrait.removeAttribute("src");portrait.hidden=true;if(portraitPlaceholder)portraitPlaceholder.hidden=false;}}
 if(c.hero_photo_url){$("#heroPhoto").src=c.hero_photo_url;$("#heroPhoto").classList.add("has-photo");}
-$("#profileDetails").innerHTML=[c.profile_name?`<h3>${safe(c.profile_name)}</h3>`:"",c.profile_job?`<p><b>Pekerjaan:</b> ${safe(c.profile_job)}</p>`:"",c.profile_address?`<p><b>Alamat:</b> ${safe(c.profile_address)}</p>`:"",c.profile_phone?`<p><b>Kontak:</b> ${safe(c.profile_phone)}</p>`:"",c.profile_email?`<p><b>Email:</b> <a href="mailto:${safe(c.profile_email)}">${safe(c.profile_email)}</a></p>`:"",["instagram","facebook","youtube","linkedin"].map(k=>c["profile_social_"+k]?`<a href="${safe(c["profile_social_"+k])}" target="_blank" rel="noopener">${k[0].toUpperCase()+k.slice(1)}</a>`:"").join(" · ")].join("");
+const profileRows=[
+ c.profile_job?`<div class="profile-info-row"><span>Pekerjaan</span><strong>${safe(c.profile_job)}</strong></div>`:"",
+ c.profile_address?`<div class="profile-info-row"><span>Alamat</span><strong>${safe(c.profile_address)}</strong></div>`:"",
+ c.profile_phone?`<div class="profile-info-row"><span>WhatsApp</span><strong><a href="https://wa.me/${String(c.profile_phone).replace(/\D/g,"").replace(/^0/,"62")}" target="_blank" rel="noopener noreferrer">${safe(c.profile_phone)}</a></strong></div>`:"",
+ c.profile_email?`<div class="profile-info-row"><span>Email</span><strong><a href="mailto:${safe(c.profile_email)}">${safe(c.profile_email)}</a></strong></div>`:""
+].filter(Boolean).join("");
+const socialNames={instagram:"Instagram",facebook:"Facebook",youtube:"YouTube",tiktok:"TikTok",linkedin:"LinkedIn"};
+const socialLinks=Object.entries(socialNames).filter(([k])=>c["profile_social_"+k]).map(([k,label])=>`<a class="profile-social-link" href="${safe(c["profile_social_"+k])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join("");
+$("#profileDetails").innerHTML=[c.profile_name?`<h3>${safe(c.profile_name)}</h3>`:"",profileRows,socialLinks?`<div class="profile-socials">${socialLinks}</div>`:""].filter(Boolean).join("");
 $("#contactEyebrow").textContent=c.site_contact_eyebrow||"TERHUBUNG";
 $("#contactTitle").textContent=c.site_contact_title||"Mari bertumbuh bersama madrasah.";
 $("#contactText").textContent=c.site_contact_text||"Informasi kontak resmi dapat ditambahkan oleh pengelola.";
