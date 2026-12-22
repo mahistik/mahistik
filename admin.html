@@ -3,6 +3,27 @@
 <title>Admin Mahistik</title><link rel="stylesheet" href="styles.css">
 <style>
 .admin-wrap{max-width:1120px;margin:auto;padding:34px 22px 70px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.admin-head h1{font:42px Georgia;color:#123c2d;margin:8px 0}.admin-panel{background:#fff;border:1px solid #e8e5dc;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 8px 28px #173b2c0a}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.admin-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.admin-field input,.admin-field select,.admin-field textarea{width:100%;padding:11px 12px;border:1px solid #d9ded7;border-radius:9px;font:inherit;background:#fff}.admin-field textarea{min-height:92px;resize:vertical}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admin-tabs button{border:1px solid #d9ded7;background:#fff;border-radius:30px;padding:9px 14px;cursor:pointer}.admin-tabs button.active{background:#123c2d;color:#fff;border-color:#123c2d}.admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table th,.admin-table td{text-align:left;padding:11px 9px;border-bottom:1px solid #eee;vertical-align:top}.admin-table th{color:#52665a}.admin-table-wrap{overflow:auto}.admin-muted{color:#66766d}.admin-status{padding:12px 15px;background:#f3f6f0;border-radius:10px;margin:14px 0}.danger{background:#9d3434!important}.hidden{display:none!important}.admin-small{font-size:13px;color:#6c776f}.admin-login{max-width:470px;margin:55px auto}.admin-login h2{font:30px Georgia;color:#123c2d}.admin-note{background:#f7f5ee;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
+
+/* Tombol keluar: kontras tinggi pada dashboard admin */
+.admin-head #logoutBtn{
+  background:#123c2d;
+  color:#fff;
+  border:1px solid #123c2d;
+  border-radius:8px;
+  padding:11px 20px;
+  font-weight:800;
+  opacity:1;
+  cursor:pointer;
+}
+.admin-head #logoutBtn:hover{
+  background:#1b543e;
+  border-color:#1b543e;
+}
+.admin-head #logoutBtn:focus-visible{
+  outline:3px solid #d9b96e;
+  outline-offset:3px;
+}
+
 </style></head><body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="index.html"><span class="brandmark">م</span><span><b>MAHISTIK</b><small>Dashboard Pengelola</small></span></a><nav><a href="index.html">Lihat Website ↗</a></nav></div></header>
 <main class="admin-wrap">
