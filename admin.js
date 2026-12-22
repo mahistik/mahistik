@@ -65,10 +65,115 @@ function renderList(){
  const c=configs[current], data=rows[current]||[];
  $("#listTitle").textContent=`Daftar ${c.label} (${data.length})`;
  $("#tableHead").innerHTML="<tr>"+c.show.map(n=>`<th>${esc(c.cols.find(x=>x[0]===n)?.[1]||n)}</th>`).join("")+"<th>Aksi</th></tr>";
- $("#tableBody").innerHTML=data.map(r=>`<tr>${c.show.map(n=>`<td>${n==="is_published"||n==="is_active"?(r[n]?"Ya":"Tidak"):esc(r[n]??"—")}</td>`).join("")}<td><button type="button" data-edit="${r.id}">Ubah</button> <button type="button" class="danger" data-delete="${r.id}">Hapus</button></td></tr>`).join("")||`<tr><td colspan="${c.show.length+1}" class="admin-muted">Belum ada data.</td></tr>`;
+ const canBackup=["reports","publications","madrasahs"].includes(current);
+ $("#tableBody").innerHTML=data.map(r=>`<tr>${c.show.map(n=>`<td>${n==="is_published"||n==="is_active"?(r[n]?"Ya":"Tidak"):esc(r[n]??"—")}</td>`).join("")}<td>${canBackup?`<button type="button" data-backup="${r.id}">Unduh PDF</button> `:""}<button type="button" data-edit="${r.id}">Ubah</button> <button type="button" class="danger" data-delete="${r.id}">Hapus</button></td></tr>`).join("")||`<tr><td colspan="${c.show.length+1}" class="admin-muted">Belum ada data.</td></tr>`;
  $("#tableBody").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=data.find(x=>x.id===b.dataset.edit);renderForm();window.scrollTo({top:0,behavior:"smooth"})});
  $("#tableBody").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Hapus data ini? Tindakan ini tidak dapat dibatalkan."))return;const {error}=await db.from(c.table).delete().eq("id",b.dataset.delete);if(error)msg("Gagal menghapus: "+error.message);else{msg("Data berhasil dihapus.");await loadCurrent()}});
+ $("#tableBody").querySelectorAll("[data-backup]").forEach(b=>b.onclick=async()=>{const record=data.find(x=>x.id===b.dataset.backup);b.disabled=true;b.textContent="Menyiapkan…";try{await downloadRecordPdf(current,record)}catch(err){console.error(err);msg("PDF belum dapat dibuat: "+(err.message||err));}finally{b.disabled=false;b.textContent="Unduh PDF";}});
 }
+
+async function loadPdfLibrary(){
+ if(window.jspdf?.jsPDF)return window.jspdf.jsPDF;
+ if(window.__mahistikPdfLoading)return window.__mahistikPdfLoading;
+ window.__mahistikPdfLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";
+  script.onload=()=>window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error("Pustaka PDF tidak tersedia."));
+  script.onerror=()=>reject(new Error("Gagal memuat pustaka PDF. Periksa koneksi internet."));
+  document.head.appendChild(script);
+ });
+ return window.__mahistikPdfLoading;
+}
+function pdfSafeName(value){return String(value||"dokumen").normalize("NFKD").replace(/[^\w-]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"dokumen";}
+function pdfDate(value){if(!value)return "—";const d=new Date(value+"T00:00:00");return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});}
+async function imageAsDataUrl(url){
+ if(!url)return null;
+ try{
+  const response=await fetch(url,{mode:"cors"});if(!response.ok)return null;
+  const blob=await response.blob();const bitmap=await createImageBitmap(blob);
+  const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;
+  canvas.getContext("2d").drawImage(bitmap,0,0);
+  return canvas.toDataURL("image/jpeg",0.86);
+ }catch(_){return null;}
+}
+async function downloadRecordPdf(kind,record){
+ const JsPDF=await loadPdfLibrary();
+ const doc=new JsPDF({unit:"mm",format:"a4"});
+ const pageW=210,pageH=297,left=18,right=18;
+ let y=20;
+ const addHeader=(title,subtitle)=>{
+  doc.setFillColor(18,60,45);doc.rect(0,0,pageW,38,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("MAHISTIK",left,17);
+  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text("Sahabat madrasah untuk mewujudkan madrasah maju, bermutu, mendunia",left,24);
+  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(title,left,33);
+  doc.setTextColor(35,48,40);doc.setFont("helvetica","normal");doc.setFontSize(9);
+  y=47;doc.text(subtitle,left,y);y+=9;
+ };
+ const ensure=(height=8)=>{if(y+height>pageH-18){doc.addPage();y=20;}};
+ const addSection=(title)=>{
+  ensure(13);doc.setFillColor(239,243,238);doc.roundedRect(left,y-5,pageW-left-right,9,1.5,1.5,"F");
+  doc.setTextColor(18,60,45);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text(title,left+2,y+1);y+=10;
+ };
+ const addField=(label,value)=>{
+  if(value===undefined||value===null||String(value).trim()==="")return;
+  const text=String(value);
+  doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(55,70,60);
+  const labelLines=doc.splitTextToSize(label,48);
+  doc.setFont("helvetica","normal");const valueLines=doc.splitTextToSize(text, pageW-left-right-54);
+  const h=Math.max(labelLines.length,valueLines.length)*4.5+3;ensure(h);
+  doc.setFont("helvetica","bold");doc.text(labelLines,left,y);
+  doc.setFont("helvetica","normal");doc.text(valueLines,left+54,y);
+  y+=h;
+ };
+ const addImage=async(url,caption)=>{
+  const data=await imageAsDataUrl(url);if(!data)return;
+  ensure(62);try{doc.addImage(data, data.startsWith("data:image/png")?"PNG":"JPEG",left,y,55,42,undefined,"FAST");y+=45;if(caption){doc.setFontSize(8);doc.text(String(caption).slice(0,90),left,y);y+=5;}}catch(_){}
+ };
+ const addFooter=()=>{
+  const count=doc.getNumberOfPages();
+  for(let i=1;i<=count;i++){doc.setPage(i);doc.setDrawColor(220,225,220);doc.line(left,pageH-13,pageW-right,pageH-13);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(110,120,112);doc.text("Arsip pribadi Mahistik · Dibuat "+new Date().toLocaleDateString("id-ID"),left,pageH-8);doc.text(`${i}/${count}`,pageW-right,pageH-8,{align:"right"});}
+ };
+ if(kind==="reports"){
+  const [activityRes,madrasahRes,programRes]=await Promise.all([
+   record.activity_id?db.from("activities").select("title,activity_date,location,start_time,end_time,description").eq("id",record.activity_id).maybeSingle():Promise.resolve({data:null}),
+   record.madrasah_id?db.from("madrasahs").select("name").eq("id",record.madrasah_id).maybeSingle():Promise.resolve({data:null}),
+   record.program_id?db.from("programs").select("name").eq("id",record.program_id).maybeSingle():Promise.resolve({data:null})
+  ]);
+  addHeader("BACKUP LAPORAN KERJA",record.title||"Laporan kerja");
+  addField("Judul",record.title);addField("Tanggal laporan",pdfDate(record.report_date));addField("Madrasah",madrasahRes.data?.name);addField("Program",programRes.data?.name);addField("Kegiatan terkait",activityRes.data?.title);addField("Tanggal kegiatan",pdfDate(activityRes.data?.activity_date));addField("Lokasi kegiatan",activityRes.data?.location);addField("Uraian kegiatan",activityRes.data?.description);addField("Waktu", [activityRes.data?.start_time,activityRes.data?.end_time].filter(Boolean).join(" – "));addField("Status publikasi",record.is_published?"Dipublikasikan":"Tidak dipublikasikan");
+  addSection("Ringkasan pekerjaan");addField("Ringkasan",record.summary);addSection("Hasil dan temuan");addField("Temuan",record.findings);addSection("Tindak lanjut");addField("Tindak lanjut",record.follow_up);addField("Dokumen publik",record.document_url);
+  const galleryQuery=db.from("gallery").select("title,image_url").eq("is_published",true);
+  if(record.activity_id)galleryQuery.eq("activity_id",record.activity_id);else if(record.madrasah_id)galleryQuery.eq("madrasah_id",record.madrasah_id);
+  const {data:photos}=await galleryQuery.limit(12);
+  if(photos?.length){addSection("Dokumentasi foto");for(const photo of photos)await addImage(photo.image_url,photo.title);}
+ }else if(kind==="publications"){
+  addHeader("BACKUP PUBLIKASI & KARYA",record.title||"Publikasi dan karya");
+  addField("Judul",record.title);addField("Penulis",record.author);addField("Jenis publikasi",record.publication_type);addField("Tanggal publikasi",pdfDate(record.published_date));addField("Status publikasi",record.is_published?"Dipublikasikan":"Tidak dipublikasikan");
+  addSection("Abstrak / Ringkasan");addField("Ringkasan",record.abstract);addSection("Isi karya");addField("Isi",record.content);addSection("Tautan berkas");addField("URL berkas publik",record.file_url);
+ }else if(kind==="madrasahs"){
+  const details={...(record.profile_details||{}),...record};
+  addHeader("BACKUP PROFIL MADRASAH",record.name||"Madrasah dampingan");
+  addField("Nama madrasah",record.name);addField("Jenjang",record.level);addField("Alamat",record.address);addField("Kecamatan",record.district);addField("Kabupaten / kota",record.regency);addField("Provinsi",details.province);addField("Status publikasi",record.is_published?"Dipublikasikan":"Tidak dipublikasikan");
+  const groups=[
+   ["Identitas Madrasah",["school_status","madrasah_deed","nsm","npsn","npwp","established_year","accreditation","accreditation_date"]],
+   ["Identitas Penyelenggara",["organizer_name","foundation_deed","founder_name","foundation_address","pesantren_character"]],
+   ["Status Kepemilikan",["ownership_status","land_ownership_status","land_ownership_document"]],
+   ["Alamat dan Kontak",["village","district","regency","province","postal_code","phone","email","geographic_location","coordinates"]],
+   ["Kepala Madrasah",["head_name","head_phone","head_sk_number","head_service_period"]],
+   ["Kondisi Fisik dan Lingkungan",["land_area","building_area","pesantren_area","demographic_data","facilities_description"]],
+   ["Profil dan Arah Pengembangan",["profile","vision","mission","goals","educator_data","student_data"]]
+  ];
+  const labels={school_status:"Status madrasah",madrasah_deed:"Akta pendirian madrasah",nsm:"NSM",npsn:"NPSN",npwp:"NPWP",established_year:"Tahun berdiri",accreditation:"Akreditasi",accreditation_date:"Tanggal akreditasi",organizer_name:"Penyelenggara",foundation_deed:"Akta pendirian yayasan",founder_name:"Pendiri",foundation_address:"Alamat penyelenggara",pesantren_character:"Karakteristik pesantren / organisasi",ownership_status:"Status kepemilikan madrasah",land_ownership_status:"Status kepemilikan tanah",land_ownership_document:"Dokumen kepemilikan tanah",village:"Desa / kelurahan",district:"Kecamatan",regency:"Kabupaten / kota",province:"Provinsi",postal_code:"Kode pos",phone:"Telepon / WhatsApp",email:"Email",geographic_location:"Letak geografis",coordinates:"Koordinat",head_name:"Kepala madrasah",head_phone:"Nomor HP kepala madrasah",head_sk_number:"Nomor SK kepala madrasah",head_service_period:"Masa kerja kepala madrasah",land_area:"Luas tanah",building_area:"Luas bangunan",pesantren_area:"Luas area pesantren",demographic_data:"Data demografis dan lingkungan",facilities_description:"Sarana dan prasarana",profile:"Sejarah dan gambaran umum",vision:"Visi",mission:"Misi",goals:"Tujuan",educator_data:"Pendidik dan tenaga kependidikan",student_data:"Data peserta didik"};
+  for(const [group,keys] of groups){addSection(group);for(const key of keys)addField(labels[key]||key,details[key]);}
+  if(record.logo_url){addSection("Logo / Foto Madrasah");await addImage(record.logo_url,record.name);}
+  const {data:photos}=await db.from("gallery").select("title,image_url").eq("madrasah_id",record.id).eq("is_published",true).limit(20);
+  if(photos?.length){addSection("Galeri Madrasah");for(const photo of photos)await addImage(photo.image_url,photo.title);}
+ }
+ addFooter();
+ doc.save(`${pdfSafeName(record.title||record.name||"mahistik")}-backup.pdf`);
+ msg("PDF berhasil dibuat dan diunduh ke perangkat. Data Supabase tidak diubah.");
+}
+
 async function loadLookups(){
  const [m,a,p]=await Promise.all([db.from("madrasahs").select("id,name").order("name"),db.from("activities").select("id,title").order("title"),db.from("programs").select("id,name").order("sort_order")]);
  lookups.madrasahs=m.data||[];lookups.activities=a.data||[];lookups.programs=p.data||[];
